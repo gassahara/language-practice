@@ -19,7 +19,7 @@ Arabic:{lang:'ar-SA',dir:'rtl',items:[
 ['أَنَا مُهَنْدِسُ بَرْمَجِيَّاتٍ','anā muhandisu barmajiyyātin','I am a software engineer.','Double yy in barmajiyyātin.','anā=I · muhandisu=engineer · barmajiyyātin=of software/programming','R N N'],
 ['أَتَعَلَّمُ الْعَرَبِيَّةَ الْفُصْحَى','ataʿallamu l-ʿarabiyyata l-fuṣḥā','I am learning Modern Standard Arabic (Fusha).','ع ʿ voiced throat constriction.','ataʿallamu=I learn · l-ʿarabiyyata=the Arabic · l-fuṣḥā=the Fusha (standard)','V N A'],
 ['أَتَكَلَّمُ الْعَرَبِيَّةَ قَلِيلًا','atakallamu l-ʿarabiyyata qalīlan','I speak a little Arabic.','ق q deep k.','atakallamu=I speak · l-ʿarabiyyata=the Arabic · qalīlan=a little','V N D'],
-['أُرِيدُ أَنْ أَتَكَلَّمَ الْعَرَبِيَّةَ جَيِّدًا','urīdu an atakallama l-ʿarabiyyata jayyidan','I want to speak Arabic well.','ج j as in “giro”.']],'urīdu=I want · an=to · atakallama=I speak · l-ʿarabiyyata=the Arabic · jayyidan=well','V C V N D'],
+['أُرِيدُ أَنْ أَتَكَلَّمَ الْعَرَبِيَّةَ جَيِّدًا','urīdu an atakallama l-ʿarabiyyata jayyidan','I want to speak Arabic well.','ج j as in “giro”.','urīdu=I want · an=to · atakallama=I speak · l-ʿarabiyyata=the Arabic · jayyidan=well','V C V N D']]},
 Chinese:{lang:'zh-CN',dir:'ltr',items:[
 ['这座山很大。','zhè zuò shān hěn dà','This mountain is very big.','大 dà 4th tone, sharp fall.','zhè=this · zuò=(classifier) · shān=mountain · hěn=very · dà=big','R X N D A'],
 ['人很大。','rén hěn dà','The person is very big.','人 rén 2nd tone rising.','rén=person · hěn=very · dà=big','N D A'],
@@ -28,7 +28,7 @@ Chinese:{lang:'zh-CN',dir:'ltr',items:[
 ['我学习中文。','wǒ xuéxí Zhōngwén','I study Chinese.','学 xué 2nd tone.','wǒ=I · xuéxí=study · Zhōngwén=Chinese','R V N'],
 ['我写汉字。','wǒ xiě hànzì','I write Chinese characters.','写 xiě 3rd tone.','wǒ=I · xiě=write · hànzì=Chinese characters','R V N'],
 ['这座山不高。','zhè zuò shān bù gāo','This mountain is not tall.','不 bù 4th tone.','zhè=this · zuò=(classifier) · shān=mountain · bù=not · gāo=tall','R X N D A'],
-['水很清。','shuǐ hěn qīng','The water is very clear.','清 qīng 1st tone.']],'shuǐ=water · hěn=very · qīng=clear','N D A'],
+['水很清。','shuǐ hěn qīng','The water is very clear.','清 qīng 1st tone.','shuǐ=water · hěn=very · qīng=clear','N D A']]},
 German:{lang:'de-DE',dir:'ltr',items:[
 ['Guten Morgen, wie geht es dir?','Guten Morgen, wie geht es dir?','Good morning, how are you?','ch soft in “ich” contexts; r light.','Guten=good · Morgen=morning · wie=how · geht=goes · es=it · dir=to you','A N Q V R R'],
 ['Mir geht es gut, danke.','Mir geht es gut, danke.','I am well, thank you.','Final -e weak.','Mir=to me · geht=goes · es=it · gut=well · danke=thank you','R V R A D'],
@@ -37,7 +37,7 @@ German:{lang:'de-DE',dir:'ltr',items:[
 ['Ich bin Softwareingenieur.','Ich bin Softwareingenieur.','I am a software engineer.','ie = long ee.','Ich=I · bin=am · Softwareingenieur=software engineer','R V N'],
 ['Ich lerne Deutsch.','Ich lerne Deutsch.','I am learning German.','eu = “oy”.','Ich=I · lerne=learn · Deutsch=German','R V P'],
 ['Ich spreche ein bisschen Deutsch.','Ich spreche ein bisschen Deutsch.','I speak a little German.','ch after e soft.','Ich=I · spreche=speak · ein=a · bisschen=little · Deutsch=German','R V T D P'],
-['Ich möchte gut Deutsch sprechen.','Ich möchte gut Deutsch sprechen.','I would like to speak German well.','ö lips rounded for e.']]},'Ich=I · möchte=would like · gut=well · Deutsch=German · sprechen=to speak','R V D P V'],
+['Ich möchte gut Deutsch sprechen.','Ich möchte gut Deutsch sprechen.','I would like to speak German well.','ö lips rounded for e.','Ich=I · möchte=would like · gut=well · Deutsch=German · sprechen=to speak','R V D P V']]}};
 let lang='Arabic',i=0,hidden=false;
 const $=id=>document.getElementById(id);
 function tabs(){$('tabs').innerHTML=Object.keys(DECKS).map(k=>`<button class="${k==lang?'on':''}" onclick="lang='${k}';i=0;render()">${k}</button>`).join('')}
