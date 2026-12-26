@@ -40,7 +40,7 @@ German:{lang:'de-DE',dir:'ltr',items:[
 ['Ich möchte gut Deutsch sprechen.','Ich möchte gut Deutsch sprechen.','I would like to speak German well.','ö lips rounded for e.','Ich=I · möchte=would like · gut=well · Deutsch=German · sprechen=to speak','R V D P V']]}};
 let lang='Arabic',i=0,hidden=false;
 const $=id=>document.getElementById(id);
-function tabs(){$('tabs').innerHTML=Object.keys(DECKS).map(k=>`<button class="${k==lang?'on':''}" onclick="lang='${k}';i=0;render()">${k}</button>`).join('')}
+function tabs(){const t=$('tabs');t.innerHTML='';Object.keys(DECKS).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.dataset.deck=k;if(k===lang)b.className='on';b.addEventListener('click',()=>{lang=k;i=0;render()});t.appendChild(b)})}
 function cur(){return DECKS[lang].items[i]}
 const ROLE={V:['verb','#c0392b'],A:['adjective','#8e44ad'],D:['adverb','#d4820a'],N:['common noun','#2471a3'],P:['proper noun','#b03a5b'],R:['pronoun','#148f77'],E:['preposition','#6d4c00'],C:['conjunction','#555'],Q:['question','#a93226'],T:['article','#777'],X:['classifier','#777']};$('legend').innerHTML=Object.values(ROLE).map(([n,c])=>`<span class="w" style="color:${c}">${n}</span>`).join(' · ');
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
