@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Language Reading Practice</title>
-<style>body{font-family:system-ui;max-width:820px;margin:24px auto;padding:20px;line-height:1.5}button{padding:10px 14px;margin:4px;border-radius:10px;border:1px solid #999;background:#fff;cursor:pointer}button.on{background:#222;color:#fff}.card{border:1px solid #ccc;border-radius:16px;padding:28px;margin:18px 0}.script{font-size:2.4rem;line-height:1.4}.tr{color:#555;font-size:1.15rem}.tl{font-size:1.1rem}.note{color:#777}#result{white-space:pre-wrap;background:#f6f6f6;padding:14px;border-radius:12px;min-height:3em}</style>
+<style>body{font-family:system-ui;max-width:820px;margin:24px auto;padding:20px;line-height:1.5}button{padding:10px 14px;margin:4px;border-radius:10px;border:1px solid #999;background:#fff;cursor:pointer}button.on{background:#222;color:#fff}.card{border:1px solid #ccc;border-radius:16px;padding:28px;margin:18px 0}.script{font-size:2.4rem;line-height:1.4}.tr{color:#555;font-size:1.15rem}.tl{font-size:1.1rem}.note{color:#777}.gloss{color:#333;background:#f6f6f6;padding:10px 12px;border-radius:10px}.w{font-weight:700}#result{white-space:pre-wrap;background:#f6f6f6;padding:14px;border-radius:12px;min-height:3em}</style>
 <h1>Language Reading Practice</h1>
-<p>Reading, not repeat-after-me. Original script, transliteration and translation. Speech recognition runs in the target language where supported.</p>
+<p>Reading, not repeat-after-me. Original script, transliteration, word-by-word translation, and translation. Speech recognition runs in the target language where supported.</p>
 <div id="tabs"></div>
-<div class="card"><div class="script" id="script"></div><p class="tr" id="tr"></p><p class="tl" id="tl"></p><p class="note" id="note"></p></div>
+<p id="legend"></p><div class="card"><div class="script" id="script"></div><p class="tr" id="tr"></p><p class="gloss" id="gloss"></p><p class="tl" id="tl"></p><p class="note" id="note"></p></div>
 <button id="prev">← Prev</button><button id="next">Next →</button>
 <button id="hide">Hide transliteration</button><button id="hear">🔊 Hear model</button>
 <button id="read">🎙 Read aloud</button><button id="hard">Still hard</button><button id="known">Known</button>
@@ -12,37 +12,41 @@
 <script>
 const DECKS={
 Arabic:{lang:'ar-SA',dir:'rtl',items:[
-['صَبَاحُ الْخَيْرِ، كَيْفَ حَالُكَ؟','ṣabāḥu l-khayr, kayfa ḥāluka?','Good morning, how are you?','ح ḥ breathed from throat; خ kh rasping.'],
-['أَنَا بِخَيْرٍ، شُكْرًا','anā bi-khayrin, shukran','I am well, thank you.','Long ā in anā.'],
-['اِسْمِي جِيرَارْدُو','ismī Jīrārdū','My name is Gerardo.','Long ī / ū.'],
-['أَنَا مِنْ فِنِزْوِيلَا، وَأَسْكُنُ فِي إِطَالِيَا','anā min Finizwīlā, wa-askunu fī Īṭāliyā','I am from Venezuela and live in Italy.','ط ṭ heavy t.'],
-['أَنَا مُهَنْدِسُ بَرْمَجِيَّاتٍ','anā muhandisu barmajiyyātin','I am a software engineer.','Double yy in barmajiyyātin.'],
-['أَتَعَلَّمُ الْعَرَبِيَّةَ الْفُصْحَى','ataʿallamu l-ʿarabiyyata l-fuṣḥā','I am learning Modern Standard Arabic (Fusha).','ع ʿ voiced throat constriction.'],
-['أَتَكَلَّمُ الْعَرَبِيَّةَ قَلِيلًا','atakallamu l-ʿarabiyyata qalīlan','I speak a little Arabic.','ق q deep k.'],
-['أُرِيدُ أَنْ أَتَكَلَّمَ الْعَرَبِيَّةَ جَيِّدًا','urīdu an atakallama l-ʿarabiyyata jayyidan','I want to speak Arabic well.','ج j as in “giro”.']]},
+['صَبَاحُ الْخَيْرِ، كَيْفَ حَالُكَ؟','ṣabāḥu l-khayr, kayfa ḥāluka?','Good morning, how are you?','ح ḥ breathed from throat; خ kh rasping.','ṣabāḥu=morning · l-khayr=the good · kayfa=how · ḥāluka=your condition','N N Q N'],
+['أَنَا بِخَيْرٍ، شُكْرًا','anā bi-khayrin, shukran','I am well, thank you.','Long ā in anā.','anā=I · bi-khayrin=in well-being · shukran=thank you','R N D'],
+['اِسْمِي جِيرَارْدُو','ismī Jīrārdū','My name is Gerardo.','Long ī / ū.','ismī=my name · Jīrārdū=Gerardo','N P'],
+['أَنَا مِنْ فِنِزْوِيلَا، وَأَسْكُنُ فِي إِطَالِيَا','anā min Finizwīlā, wa-askunu fī Īṭāliyā','I am from Venezuela and live in Italy.','ط ṭ heavy t.','anā=I · min=from · Finizwīlā=Venezuela · wa-=and · askunu=I live · fī=in · Īṭāliyā=Italy','R E P V E P'],
+['أَنَا مُهَنْدِسُ بَرْمَجِيَّاتٍ','anā muhandisu barmajiyyātin','I am a software engineer.','Double yy in barmajiyyātin.','anā=I · muhandisu=engineer · barmajiyyātin=of software/programming','R N N'],
+['أَتَعَلَّمُ الْعَرَبِيَّةَ الْفُصْحَى','ataʿallamu l-ʿarabiyyata l-fuṣḥā','I am learning Modern Standard Arabic (Fusha).','ع ʿ voiced throat constriction.','ataʿallamu=I learn · l-ʿarabiyyata=the Arabic · l-fuṣḥā=the Fusha (standard)','V N A'],
+['أَتَكَلَّمُ الْعَرَبِيَّةَ قَلِيلًا','atakallamu l-ʿarabiyyata qalīlan','I speak a little Arabic.','ق q deep k.','atakallamu=I speak · l-ʿarabiyyata=the Arabic · qalīlan=a little','V N D'],
+['أُرِيدُ أَنْ أَتَكَلَّمَ الْعَرَبِيَّةَ جَيِّدًا','urīdu an atakallama l-ʿarabiyyata jayyidan','I want to speak Arabic well.','ج j as in “giro”.']],'urīdu=I want · an=to · atakallama=I speak · l-ʿarabiyyata=the Arabic · jayyidan=well','V C V N D'],
 Chinese:{lang:'zh-CN',dir:'ltr',items:[
-['这座山很大。','zhè zuò shān hěn dà','This mountain is very big.','大 dà 4th tone, sharp fall.'],
-['人很大。','rén hěn dà','The person is very big.','人 rén 2nd tone rising.'],
-['天很大。','tiān hěn dà','The sky is very big.','天 tiān 1st tone high flat.'],
-['山上有水。','shān shàng yǒu shuǐ','There is water on the mountain.','水 shuǐ 3rd tone dip-rise.'],
-['我学习中文。','wǒ xuéxí Zhōngwén','I study Chinese.','学 xué 2nd tone.'],
-['我写汉字。','wǒ xiě hànzì','I write Chinese characters.','写 xiě 3rd tone.'],
-['这座山不高。','zhè zuò shān bù gāo','This mountain is not tall.','不 bù 4th tone.'],
-['水很清。','shuǐ hěn qīng','The water is very clear.','清 qīng 1st tone.']]},
+['这座山很大。','zhè zuò shān hěn dà','This mountain is very big.','大 dà 4th tone, sharp fall.','zhè=this · zuò=(classifier) · shān=mountain · hěn=very · dà=big','R X N D A'],
+['人很大。','rén hěn dà','The person is very big.','人 rén 2nd tone rising.','rén=person · hěn=very · dà=big','N D A'],
+['天很大。','tiān hěn dà','The sky is very big.','天 tiān 1st tone high flat.','tiān=sky/day · hěn=very · dà=big','N D A'],
+['山上有水。','shān shàng yǒu shuǐ','There is water on the mountain.','水 shuǐ 3rd tone dip-rise.','shān=mountain · shàng=on · yǒu=there is · shuǐ=water','N E V N'],
+['我学习中文。','wǒ xuéxí Zhōngwén','I study Chinese.','学 xué 2nd tone.','wǒ=I · xuéxí=study · Zhōngwén=Chinese','R V N'],
+['我写汉字。','wǒ xiě hànzì','I write Chinese characters.','写 xiě 3rd tone.','wǒ=I · xiě=write · hànzì=Chinese characters','R V N'],
+['这座山不高。','zhè zuò shān bù gāo','This mountain is not tall.','不 bù 4th tone.','zhè=this · zuò=(classifier) · shān=mountain · bù=not · gāo=tall','R X N D A'],
+['水很清。','shuǐ hěn qīng','The water is very clear.','清 qīng 1st tone.']],'shuǐ=water · hěn=very · qīng=clear','N D A'],
 German:{lang:'de-DE',dir:'ltr',items:[
-['Guten Morgen, wie geht es dir?','Guten Morgen, wie geht es dir?','Good morning, how are you?','ch soft in “ich” contexts; r light.'],
-['Mir geht es gut, danke.','Mir geht es gut, danke.','I am well, thank you.','Final -e weak.'],
-['Ich heiße Gerardo.','Ich heiße Gerardo.','My name is Gerardo.','ß = ss; ei = “ai”.'],
-['Ich komme aus Venezuela und wohne in Italien.','Ich komme aus Venezuela und wohne in Italien.','I come from Venezuela and live in Italy.','w = v sound.'],
-['Ich bin Softwareingenieur.','Ich bin Softwareingenieur.','I am a software engineer.','ie = long ee.'],
-['Ich lerne Deutsch.','Ich lerne Deutsch.','I am learning German.','eu = “oy”.'],
-['Ich spreche ein bisschen Deutsch.','Ich spreche ein bisschen Deutsch.','I speak a little German.','ch after e soft.'],
-['Ich möchte gut Deutsch sprechen.','Ich möchte gut Deutsch sprechen.','I would like to speak German well.','ö lips rounded for e.']]}};
+['Guten Morgen, wie geht es dir?','Guten Morgen, wie geht es dir?','Good morning, how are you?','ch soft in “ich” contexts; r light.','Guten=good · Morgen=morning · wie=how · geht=goes · es=it · dir=to you','A N Q V R R'],
+['Mir geht es gut, danke.','Mir geht es gut, danke.','I am well, thank you.','Final -e weak.','Mir=to me · geht=goes · es=it · gut=well · danke=thank you','R V R A D'],
+['Ich heiße Gerardo.','Ich heiße Gerardo.','My name is Gerardo.','ß = ss; ei = “ai”.','Ich=I · heiße=am called · Gerardo=Gerardo','R V P'],
+['Ich komme aus Venezuela und wohne in Italien.','Ich komme aus Venezuela und wohne in Italien.','I come from Venezuela and live in Italy.','w = v sound.','Ich=I · komme=come · aus=from · Venezuela=Venezuela · und=and · wohne=live · in=in · Italien=Italy','R V E P C V E P'],
+['Ich bin Softwareingenieur.','Ich bin Softwareingenieur.','I am a software engineer.','ie = long ee.','Ich=I · bin=am · Softwareingenieur=software engineer','R V N'],
+['Ich lerne Deutsch.','Ich lerne Deutsch.','I am learning German.','eu = “oy”.','Ich=I · lerne=learn · Deutsch=German','R V P'],
+['Ich spreche ein bisschen Deutsch.','Ich spreche ein bisschen Deutsch.','I speak a little German.','ch after e soft.','Ich=I · spreche=speak · ein=a · bisschen=little · Deutsch=German','R V T D P'],
+['Ich möchte gut Deutsch sprechen.','Ich möchte gut Deutsch sprechen.','I would like to speak German well.','ö lips rounded for e.']]},'Ich=I · möchte=would like · gut=well · Deutsch=German · sprechen=to speak','R V D P V'],
 let lang='Arabic',i=0,hidden=false;
 const $=id=>document.getElementById(id);
 function tabs(){$('tabs').innerHTML=Object.keys(DECKS).map(k=>`<button class="${k==lang?'on':''}" onclick="lang='${k}';i=0;render()">${k}</button>`).join('')}
 function cur(){return DECKS[lang].items[i]}
-function render(){tabs();const [s,tr,tl,n]=cur();$('script').textContent=s;$('script').dir=DECKS[lang].dir;$('tr').textContent=hidden?'•••':tr;$('tl').textContent=tl;$('note').textContent=n;$('pos').textContent=`${lang} ${i+1}/${DECKS[lang].items.length} · ${localStorage.getItem(lang+i)||''}`}
+const ROLE={V:['verb','#c0392b'],A:['adjective','#8e44ad'],D:['adverb','#d4820a'],N:['common noun','#2471a3'],P:['proper noun','#b03a5b'],R:['pronoun','#148f77'],E:['preposition','#6d4c00'],C:['conjunction','#555'],Q:['question','#a93226'],T:['article','#777'],X:['classifier','#777']};$('legend').innerHTML=Object.values(ROLE).map(([n,c])=>`<span class="w" style="color:${c}">${n}</span>`).join(' · ');
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const paint=(parts,roles,sep=' ')=>parts.map((x,k)=>`<span class="w" style="color:${(ROLE[roles[k]]||ROLE.N)[1]}">${esc(x)}</span>`).join(sep);
+function render(){tabs();const [s,tr,tl,n,g,roleStr]=cur();const roles=(roleStr||'').split(' ');const gloss=(g||'').split(' · ');const scriptParts=lang==='Chinese'?[...s.replace(/[。？！]/g,'')]:s.split(/\s+/);const trParts=tr.replace(/[,?]/g,'').split(/\s+/);
+$('script').innerHTML=paint(scriptParts,roles,lang==='Chinese'?'':' ');$('script').dir=DECKS[lang].dir;$('tr').innerHTML=hidden?'•••':paint(trParts,roles);$('gloss').innerHTML=paint(gloss,roles,' · ');$('tl').textContent=tl;$('note').textContent=n;$('pos').textContent=`${lang} ${i+1}/${DECKS[lang].items.length} · ${localStorage.getItem(lang+i)||''}`}
 $('next').onclick=()=>{i=(i+1)%DECKS[lang].items.length;render()};
 $('prev').onclick=()=>{i=(i-1+DECKS[lang].items.length)%DECKS[lang].items.length;render()};
 $('hide').onclick=()=>{hidden=!hidden;render()};
