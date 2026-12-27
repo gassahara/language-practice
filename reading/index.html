@@ -6,7 +6,7 @@
 <div id="tabs"></div>
 <p id="legend"></p><div class="card"><div class="script" id="script"></div><div id="strokes"></div><p class="tr" id="tr"></p><p class="ipa" id="ipa"></p><p class="gloss" id="gloss"></p><p class="tl" id="tl"></p><p class="note" id="note"></p></div>
 <button id="prev">← Prev</button><button id="next">Next →</button>
-<button id="hide">Hide transliteration</button><button id="hear">🔊 Hear model</button>
+<button id="showTr">Show transliteration</button><button id="showGloss">Show word by word</button><button id="showTl">Show translation</button><button id="hear">🔊 Hear model</button>
 <button id="read">🎙 Read aloud</button><button id="hard">Still hard</button><button id="known">Known</button>
 <p id="pos"></p><div id="result">Tap “Read aloud”, read the script, get a score and word diff.</div>
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
@@ -47,9 +47,9 @@ German:{lang:'de-DE',dir:'ltr',items:[
 ['Morgen werde ich Deutsch lernen und mit Freunden sprechen.','Morgen werde ich Deutsch lernen und mit Freunden sprechen.','Tomorrow I will learn German and speak with friends.','Future: werde conjugated, infinitives at end.','Morgen=tomorrow · werde=will · ich=I · Deutsch=German · lernen=to-learn · und=and · mit=with · Freunden=friends · sprechen=to-speak','D V R P V C E N V','ˈmɔʁɡn̩ ˈveːɐ̯də ɪç dɔɪtʃ ˈlɛʁnən ʊnt mɪt ˈfʁɔɪndn̩ ˈʃpʁɛçn̩'],
 ['Wenn ich Zeit hätte, würde ich jeden Tag lesen.','Wenn ich Zeit hätte, würde ich jeden Tag lesen.','If I had time, I would read every day.','Subjunctive: hätte = would have, würde + infinitive.','Wenn=if · ich=I · Zeit=time · hätte=had/would-have · würde=would · ich=I · jeden=every · Tag=day · lesen=to-read','C R N V V R T N V','vɛn ɪç tsaɪt ˈhɛtə ˈvʏʁdə ɪç ˈjeːdn̩ taːk ˈleːzn̩'],
 ['Der Mann, der dort steht, arbeitet mit meiner Schwester.','Der Mann, der dort steht, arbeitet mit meiner Schwester.','The man who is standing there works with my sister.','Relative clause: verb steht at end of the clause.','Der=the · Mann=man · der=who · dort=there · steht=stands · arbeitet=works · mit=with · meiner=my · Schwester=sister','T N R D V V E R N','deːɐ̯ man deːɐ̯ dɔʁt ʃteːt ˈaʁbaɪtət mɪt ˈmaɪnɐ ˈʃvɛstɐ']]}};
-let lang='Arabic',i=0,hidden=false;
+let lang='Arabic',i=0,showTr=false,showGloss=false,showTl=false;function resetShows(){showTr=showGloss=showTl=false}
 const $=id=>document.getElementById(id);
-function tabs(){const t=$('tabs');t.innerHTML='';Object.keys(DECKS).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.dataset.deck=k;if(k===lang)b.className='on';b.addEventListener('click',()=>{lang=k;i=0;render()});t.appendChild(b)})}
+function tabs(){const t=$('tabs');t.innerHTML='';Object.keys(DECKS).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.dataset.deck=k;if(k===lang)b.className='on';b.addEventListener('click',()=>{lang=k;i=0;resetShows();render()});t.appendChild(b)})}
 function cur(){return DECKS[lang].items[i]}
 const ROLE={V:['verb','#c0392b'],A:['adjective','#8e44ad'],D:['adverb','#d4820a'],N:['common noun','#2471a3'],P:['proper noun','#b03a5b'],R:['pronoun','#148f77'],E:['preposition','#6d4c00'],C:['conjunction','#555'],Q:['question','#a93226'],T:['article','#777'],X:['classifier','#777']};$('legend').innerHTML=Object.values(ROLE).map(([n,c])=>`<span class="w" style="color:${c}">${n}</span>`).join(' · ');
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -70,10 +70,10 @@ function renderStrokes(s){
  });
 }
 function render(){tabs();const [s,tr,tl,n,g,roleStr,ipa]=cur();const roles=(roleStr||'').split(' ');const gloss=(g||'').split(' · ');const scriptParts=lang==='Chinese'?[...s.replace(/[。？！]/g,'')]:s.split(/\s+/);const trParts=tr.replace(/[,?]/g,'').split(/\s+/);
-$('script').innerHTML=paint(scriptParts,roles,lang==='Chinese'?'':' ');$('script').dir=DECKS[lang].dir;renderStrokes(s);$('tr').innerHTML=hidden?'•••':paint(trParts,roles);$('ipa').innerHTML=ipa?(hidden?'IPA: •••':'IPA: ['+paint(ipa.split(/\s+/),roles)+']'):'';$('gloss').style.display=hidden?'none':'';$('tl').style.display=hidden?'none':'';$('note').style.display=hidden?'none':'';$('gloss').innerHTML=paint(gloss.map((g,k)=>{const e=g.indexOf('=');if(e<0||!ipa)return g;const tok=ipa.split(/\s+/)[k];return tok?g.slice(0,e)+' ['+tok+']'+g.slice(e):g}),roles,' · ');$('tl').textContent=tl;$('note').textContent=n;$('pos').textContent=`${lang} ${i+1}/${DECKS[lang].items.length} · ${localStorage.getItem(lang+i)||''}`}
-$('next').onclick=()=>{i=(i+1)%DECKS[lang].items.length;render()};
-$('prev').onclick=()=>{i=(i-1+DECKS[lang].items.length)%DECKS[lang].items.length;render()};
-$('hide').onclick=()=>{hidden=!hidden;render()};
+$('script').innerHTML=paint(scriptParts,roles,lang==='Chinese'?'':' ');$('script').dir=DECKS[lang].dir;renderStrokes(s);$('tr').style.display=showTr?'':'none';$('ipa').style.display=showTr?'':'none';$('gloss').style.display=showGloss?'':'none';$('tl').style.display=showTl?'':'none';$('note').style.display=showTl?'':'none';$('showTr').textContent=showTr?'Hide transliteration':'Show transliteration';$('showGloss').textContent=showGloss?'Hide word by word':'Show word by word';$('showTl').textContent=showTl?'Hide translation':'Show translation';$('tr').innerHTML=paint(trParts,roles);$('ipa').innerHTML=ipa?'IPA: ['+paint(ipa.split(/\s+/),roles)+']':'';$('gloss').innerHTML=paint(gloss.map((g,k)=>{const e=g.indexOf('=');if(e<0||!ipa)return g;const tok=ipa.split(/\s+/)[k];return tok?g.slice(0,e)+' ['+tok+']'+g.slice(e):g}),roles,' · ');$('tl').textContent=tl;$('note').textContent=n;$('pos').textContent=`${lang} ${i+1}/${DECKS[lang].items.length} · ${localStorage.getItem(lang+i)||''}`}
+$('next').onclick=()=>{i=(i+1)%DECKS[lang].items.length;resetShows();render()};
+$('prev').onclick=()=>{i=(i-1+DECKS[lang].items.length)%DECKS[lang].items.length;resetShows();render()};
+$('showTr').onclick=()=>{showTr=!showTr;render()};$('showGloss').onclick=()=>{showGloss=!showGloss;render()};$('showTl').onclick=()=>{showTl=!showTl;render()};
 $('hard').onclick=()=>{localStorage.setItem(lang+i,'still hard');render()};
 $('known').onclick=()=>{localStorage.setItem(lang+i,'known');render()};
 $('hear').onclick=()=>{const u=new SpeechSynthesisUtterance(cur()[0]);u.lang=DECKS[lang].lang;u.rate=.75;speechSynthesis.speak(u)};
