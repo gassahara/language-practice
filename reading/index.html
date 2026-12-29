@@ -1,9 +1,25 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Language Reading Practice</title><link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
-<style>body{font-family:system-ui;max-width:820px;margin:24px auto;padding:20px;line-height:1.5}button{padding:10px 14px;margin:4px;border-radius:10px;border:1px solid #999;background:#fff;cursor:pointer}button.on{background:#222;color:#fff}.card{border:1px solid #ccc;border-radius:16px;padding:28px;margin:18px 0}.script{font-size:2.4rem;line-height:1.4}.tr{color:#555;font-size:1.15rem}.ipa{color:#333;font-size:1.1rem}.tl{font-size:1.1rem}.note{color:#777}.gloss{color:#333;background:#f6f6f6;padding:10px 12px;border-radius:10px}.w{font-weight:700}#strokes{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.strokebox{text-align:center;border:1px solid #ddd;border-radius:12px;padding:6px;background:#fff}.strokebox .cap{font-size:1.2rem}.cursive{font-family:"Ma Shan Zheng","STXingkai","KaiTi",cursive;font-size:2rem;line-height:1.1}.strokebox.sel{outline:3px solid #c0392b}.script .w{cursor:pointer}.wordwrap{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;margin:0 .12em}.chkrow{display:flex;gap:2px;line-height:1}.chk{font-size:.6rem;cursor:pointer;user-select:none;opacity:.35}.chk:hover{opacity:1}.chk.on{color:#1e8449;font-weight:900}.strokebox button{padding:4px 10px;font-size:.85rem}#result{white-space:pre-wrap;background:#f6f6f6;padding:14px;border-radius:12px;min-height:3em}</style>
+<style>body{font-family:system-ui;max-width:820px;margin:24px auto;padding:20px;line-height:1.5}button{padding:10px 14px;margin:4px;border-radius:10px;border:1px solid #999;background:#fff;cursor:pointer}button.on{background:#222;color:#fff}.card{border:1px solid #ccc;border-radius:16px;padding:28px;margin:18px 0}.script{font-size:2.4rem;line-height:1.4}.tr{color:#555;font-size:1.15rem}.ipa{color:#333;font-size:1.1rem}.tl{font-size:1.1rem}.note{color:#777}.gloss{color:#333;background:#f6f6f6;padding:10px 12px;border-radius:10px}.w{font-weight:700}#strokes{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.strokebox{text-align:center;border:1px solid #ddd;border-radius:12px;padding:6px;background:#fff}.strokebox .cap{font-size:1.2rem}.cursive{font-family:"Ma Shan Zheng","STXingkai","KaiTi",cursive;font-size:2rem;line-height:1.1}.strokebox.sel{outline:3px solid #c0392b}.script .w{cursor:pointer}.wordwrap{display:inline-flex;flex-direction:column;align-items:center;vertical-align:top;margin:0 .12em}.chkrow{display:flex;gap:2px;line-height:1}.chk{font-size:.6rem;cursor:pointer;user-select:none;opacity:.35}.chk:hover{opacity:1}.chk.on{color:#1e8449;font-weight:900}.strokebox button{padding:4px 10px;font-size:.85rem}#result{white-space:pre-wrap;background:#f6f6f6;padding:14px;border-radius:12px;min-height:3em}.fcbtn{font-weight:700;border:2px solid #222}
+#flashwrap{border:2px solid #222;border-radius:16px;padding:20px;margin:18px 0;background:#fffdf5}
+#flashcard{border:1px solid #ccc;border-radius:16px;padding:36px 24px;margin:12px 0;min-height:180px;cursor:pointer;text-align:center;background:#fff}
+#flashfront{font-size:3.6rem;line-height:1.4}
+#flashback{text-align:left;font-size:1.15rem;line-height:1.6}
+#flashback .big{font-size:1.5rem;font-weight:700}
+.flashhint{color:#777}
+</style>
 <h1>Language Reading Practice</h1>
 <p>Reading, not repeat-after-me. Original script, transliteration (pinyin for Chinese), IPA for German and Arabic, word-by-word translation, and translation. Speech recognition runs in the target language where supported.</p>
 <aside id="clockwrap" style="position:fixed;right:18px;top:90px;width:190px;background:#fff;border:1px solid #ccc;border-radius:16px;padding:16px;box-shadow:0 4px 18px #0002;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:10"><svg width="90" height="90" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#ddd" stroke-width="9"/><circle id="clockarc" cx="50" cy="50" r="44" fill="none" stroke="#1e8449" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.46" stroke-dashoffset="276.46" transform="rotate(-90 50 50)"/><text id="clocktext" x="50" y="55" text-anchor="middle" font-size="16" font-weight="700">00:00</text></svg><div><label>Lesson minutes <input id="lessonmins" type="number" value="30" min="1" style="width:60px"></label><br><button id="clockstart">Start clock</button><button id="clockpause">Pause</button><button id="clockreset">Reset</button><div id="clocklabel">elapsed 00:00 / 30:00</div><hr style="width:100%"><div id="winsfail" aria-label="Lesson score"><b>Score</b><div>Wins: <span id="wins">0</span></div><div>Failures: <span id="failures">0</span></div><button id="winbtn">Win +1</button><button id="failbtn">Failure +1</button><br><button id="scorereset">Reset score</button></div><hr style="width:100%"><div id="scorepanel"></div></div></aside><style>@media(max-width:1250px){#clockwrap{position:static;width:auto;margin:10px 0}}</style><div id="tabs"></div>
+<p><button id="flashmode" class="fcbtn">🃏 Flashcards</button> <span class="flashhint">failed / not-yet items, script first, tap card to flip</span></p>
+<section id="flashwrap" style="display:none">
+<h2 id="flashtitle" style="margin:4px 0">Flashcards</h2>
+<div id="flashpos"></div>
+<div id="flashcard" title="Tap to flip"><div id="flashfront"></div><div id="flashback" style="display:none"></div><p class="flashhint" id="flashhint">Read it aloud, say the meaning, then tap to flip.</p></div>
+<button id="flashprev">← Prev card</button><button id="flashnext">Next card →</button><button id="flashflip">Flip</button><button id="flashshuffle">Shuffle</button>
+<button id="flashwin">Win +1</button><button id="flashfail">Failure +1</button>
+<button id="flashclose">Back to reading</button>
+</section>
 <p id="legend"></p><div class="card"><div class="script" id="script"></div><div id="strokes"></div><p class="tr" id="tr"></p><p class="ipa" id="ipa"></p><p class="gloss" id="gloss"></p><div class="gloss" id="grammar"></div><p class="tl" id="tl"></p><p class="note" id="note"></p></div>
 <button id="prev">← Prev</button><button id="next">Next →</button>
 <button id="showTr">Show transliteration</button><button id="showGloss">Show word by word</button><button id="showGrammar">Show grammar</button><button id="showTl">Show translation</button><button id="hear">🔊 Hear model</button>
@@ -225,5 +241,75 @@ $('read').onclick=()=>{
  r.onerror=e=>{$('result').textContent='Recognition error: '+e.error+'. Check microphone permission, or self-rate.'};
  r.start()};
 document.addEventListener('click',e=>{const el=e.target.closest('#script .w');if(!el||lang!=='Chinese')return;const idx=[...document.querySelectorAll('#script .w')].indexOf(el);const rec=(window._writers||[])[idx];if(rec){document.querySelectorAll('.strokebox').forEach(x=>x.classList.remove('sel'));rec.d.classList.add('sel');rec.d.scrollIntoView({block:'nearest'});rec.w.animateCharacter()}});
+
+// ---- Flashcards mode ----
+let flashOn=false,flashDeck=[],flashI=0,flashFlipped=false;
+function wordMap(){
+ const m={};
+ DECKS[lang].items.forEach(it=>{
+  const parts=lang==='Chinese'?[...it[0].replace(/[，。？！]/g,'')]:it[0].split(/\s+/);
+  const trs=(it[1]||'').replace(/[,?]/g,'').split(/\s+/);
+  const gloss=(it[4]||'').split(' · ');
+  parts.forEach((w,k)=>{ if(!m[w]){ const g=gloss[k]||''; const eq=g.indexOf('='); m[w]={tr:trs[k]||'',meaning:eq>=0?g.slice(eq+1):''}; }});
+ });
+ return m;
+}
+function buildFlashDeck(){
+ const items=DECKS[lang].items;
+ const cards=items.filter(it=>(it[2]||'').includes('(flashcard)')).map(it=>({s:it[0],tr:it[1],tl:it[2].replace(/\s*\(flashcard\)/,''),n:it[3],ipa:it[6]||'',gr:it[7]||'',role:it[5]||'N'}));
+ const seen=new Set(cards.map(c=>c.s));
+ const m=wordMap();
+ const isOn=(pre,x)=>localStorage.getItem(pre+':'+lang+':'+x)==='1'||localStorage.getItem('known:'+lang+':'+x)==='1';
+ Object.keys(m).forEach(w=>{
+   if(seen.has(w))return;
+   if(!isOn('read',w)||!isOn('pron',w)){
+     cards.push({s:w,tr:m[w].tr,tl:m[w].meaning||'(not yet)',n:'Not yet: can-read / can-pronounce not marked for this word.',ipa:'',gr:'',role:'N'});
+     seen.add(w);
+   }
+ });
+ return cards;
+}
+function renderFlash(){
+ drawScore();
+ $('flashtitle').textContent='Flashcards — '+lang;
+ if(!flashDeck.length){$('flashpos').textContent='No flashcards for '+lang+' yet.';$('flashfront').textContent='—';$('flashback').style.display='none';return}
+ flashI=Math.max(0,Math.min(flashI,flashDeck.length-1));
+ const c=flashDeck[flashI];
+ localStorage.setItem('ui:flashi:'+lang,String(flashI));
+ $('flashpos').textContent='Card '+(flashI+1)+' / '+flashDeck.length+' · Wins '+(localStorage.getItem('score:wins:'+lang)||'0')+' · Failures '+(localStorage.getItem('score:failures:'+lang)||'0');
+ const parts=lang==='Chinese'?[...c.s.replace(/[，。？！]/g,'')]:c.s.split(/\s+/);
+ const roles=(c.role||'').split(' ');
+ $('flashfront').dir=DECKS[lang].dir;
+ $('flashfront').innerHTML=paintScript(parts,roles,lang==='Chinese'?'':' ');
+ document.querySelectorAll('#flashfront .chk').forEach(el=>el.onclick=e=>{e.stopPropagation();const on=localStorage.getItem(el.dataset.key)==='1';on?localStorage.removeItem(el.dataset.key):localStorage.setItem(el.dataset.key,'1');renderFlash();render()});
+ $('flashback').style.display=flashFlipped?'':'none';
+ $('flashhint').textContent=flashFlipped?'Tap card to flip back. Score yourself: Win +1 / Failure +1.':'Read it aloud, say the meaning, then tap to flip.';
+ if(flashFlipped){
+   $('flashback').innerHTML='<div class="big">'+esc(c.tr||'')+(c.ipa?' &nbsp;['+esc(c.ipa)+']':'')+'</div>'
+     +'<div><b>Meaning:</b> '+esc(c.tl||'')+'</div>'
+     +(c.n?'<div>'+esc(c.n)+'</div>':'')
+     +(c.gr?'<div style="margin-top:8px"><b>Grammar</b><br>'+c.gr+'</div>':'');
+ }
+}
+function openFlash(){
+ flashOn=true;flashDeck=buildFlashDeck();
+ flashI=Math.min(+localStorage.getItem('ui:flashi:'+lang)||0,Math.max(0,flashDeck.length-1));
+ flashFlipped=false;$('flashwrap').style.display='';renderFlash();
+ $('flashwrap').scrollIntoView({block:'nearest'});
+}
+$('flashmode').onclick=()=>{flashOn?($('flashwrap').style.display='none',flashOn=false):openFlash()};
+$('flashclose').onclick=()=>{$('flashwrap').style.display='none';flashOn=false};
+$('flashcard').onclick=()=>{flashFlipped=!flashFlipped;renderFlash()};
+$('flashflip').onclick=()=>{flashFlipped=!flashFlipped;renderFlash()};
+$('flashnext').onclick=()=>{if(flashDeck.length)flashI=(flashI+1)%flashDeck.length;flashFlipped=false;renderFlash()};
+$('flashprev').onclick=()=>{if(flashDeck.length)flashI=(flashI-1+flashDeck.length)%flashDeck.length;flashFlipped=false;renderFlash()};
+$('flashshuffle').onclick=()=>{for(let k=flashDeck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[flashDeck[k],flashDeck[j]]=[flashDeck[j],flashDeck[k]]}flashI=0;flashFlipped=false;renderFlash()};
+$('flashwin').onclick=()=>{localStorage.setItem('score:wins:'+lang,String((+localStorage.getItem('score:wins:'+lang)||0)+1));renderFlash()};
+$('flashfail').onclick=()=>{localStorage.setItem('score:failures:'+lang,String((+localStorage.getItem('score:failures:'+lang)||0)+1));renderFlash()};
+// ---- resume position (scores/marks untouched) ----
+(function(){const l=localStorage.getItem('ui:lang');if(l&&DECKS[l]){lang=l;i=Math.min(+localStorage.getItem('ui:i:'+lang)||0,DECKS[lang].items.length-1)}})();
+const _render=render;
+render=function(){_render();localStorage.setItem('ui:lang',lang);localStorage.setItem('ui:i:'+lang,String(i));if(flashOn){flashDeck=buildFlashDeck();renderFlash()}};
+
 render();
 </script></html>
